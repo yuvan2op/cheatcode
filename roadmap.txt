@@ -1,0 +1,267 @@
+1️⃣ Operating Systems (Must-Know)
+🔹 Linux Basics
+
+bash / shell scripting
+
+Permissions (chmod, chown)
+
+systemctl, services
+
+cron jobs
+
+Networking (netstat, ss, iftop, iptables)
+
+lsof, ps, top, htop
+
+Package managers: apt, yum, dnf
+
+🔹 Linux Distributions
+
+Ubuntu Server
+
+CentOS / Rocky Linux
+
+Debian
+
+2️⃣ Version Control
+🔥 Git (core tool)
+
+merge, rebase, stash, cherry-pick
+
+Branching strategies (Gitflow, trunk-based)
+
+GitHub / GitLab / Bitbucket
+
+3️⃣ Build Tools
+
+Maven
+
+Gradle
+
+npm
+
+pip
+
+Make
+
+4️⃣ CI/CD Tools
+🔥 Must Know
+
+Jenkins
+
+GitHub Actions
+
+GitLab CI
+
+Bitbucket Pipelines
+
+🤖 Optional
+
+CircleCI
+
+Azure DevOps Pipelines
+
+AWS CodePipeline
+
+5️⃣ Containers
+🐳 Docker (must know)
+
+Dockerfile
+
+docker-compose
+
+Networking
+
+Volumes
+
+Multi-stage builds
+
+🔥 Container Registry
+
+Docker Hub
+
+ECR (AWS)
+
+GCR (Google)
+
+ACR (Azure)
+
+6️⃣ Container Orchestration
+⭐ Kubernetes (mandatory)
+
+Deployments
+
+Services
+
+Ingress
+
+Secrets / ConfigMaps
+
+Helm charts
+
+StatefulSets
+
+DaemonSets
+
+Kustomize
+
+Tools:
+
+kubectl
+
+k9s (super helpful)
+
+Minikube / Kind
+
+7️⃣ Cloud Platforms
+☁ Must Know One
+
+AWS (highest demand)
+
+Azure
+
+GCP
+
+🔥 DevOps-specific cloud services
+
+👉 AWS
+
+EC2
+
+S3
+
+VPC
+
+IAM
+
+ECS / EKS
+
+RDS
+
+CloudWatch
+
+Lambda
+
+👉 GCP / Azure similar equivalents.
+
+8️⃣ Infrastructure as Code (IaC)
+🔥 Mandatory
+
+Terraform
+
+CloudFormation (AWS)
+
+Optional
+
+Pulumi
+
+Ansible
+
+9️⃣ Configuration Management
+
+Ansible (most used)
+
+Puppet
+
+Chef
+
+🔟 Monitoring & Logging
+🔥 Observability Stack
+
+Prometheus
+
+Grafana
+
+Loki
+
+Logs & analytics
+
+ELK Stack (Elasticsearch, Logstash, Kibana)
+
+OpenSearch
+
+Fluentd
+
+APM
+
+Datadog
+
+New Relic
+
+Dynatrace
+
+1️⃣1️⃣ Networking & Security
+Networking basics
+
+DNS
+
+TCP/UDP
+
+Load balancing
+
+NAT
+
+Firewalls
+
+Security tools
+
+Vault (HashiCorp)
+
+Snyk
+
+Trivy (image scanning)
+
+SonarQube
+
+SSL/TLS certificates
+
+1️⃣2️⃣ Scripting Languages
+Must know one:
+
+Python
+
+Bash
+
+Optional:
+
+Go
+
+PowerShell
+
+1️⃣3️⃣ Artifact & Package Managers
+
+Nexus
+
+JFrog Artifactory
+
+GitHub Packages
+
+1️⃣4️⃣ Message Queues (optional)
+
+RabbitMQ
+
+Kafka
+
+SQS
+
+1️⃣5️⃣ DevOps Methodologies
+
+Agile
+
+Scrum
+
+GitOps
+
+DevSecOps
+
+SRE principles
+
+1️⃣6️⃣ Essential Soft Skills
+
+Documentation
+
+Stakeholder communication
+
+Incident response
+
+Root cause analysis (RCA)

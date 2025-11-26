@@ -1,0 +1,87 @@
+pipeline {
+    agent any
+
+    environment {
+        CLIENT_IMAGE = "myapp2-client"
+        SERVER_IMAGE = "myapp2-server"
+        REPO_URL     = "https://github.com/yuvan2op/myapp2.git"
+
+        DOCKER_USER = credentials('docker-username')
+        DOCKER_PASS = credentials('docker-password')
+    }
+
+    stages {
+
+        /* ------------ CLONE REPO ------------ */
+        stage('Checkout Code') {
+            steps {
+                echo "📥 Cloning repository..."
+                sh """
+                    rm -rf myapp2 || true
+                    git clone ${REPO_URL}
+                """
+            }
+        }
+
+        /* ------------ BUILD CLIENT IMAGE ------------ */
+        stage('Build Client Image') {
+            steps {
+                echo "🎨 Building CLIENT Docker image..."
+                sh """
+                    cd myapp2/client
+                    docker build -t ${CLIENT_IMAGE}:latest .
+                """
+            }
+        }
+
+        /* ------------ BUILD SERVER IMAGE ------------ */
+        stage('Build Server Image') {
+            steps {
+                echo "⚙️ Building SERVER Docker image..."
+                sh """
+                    cd myapp2/server
+                    docker build -t ${SERVER_IMAGE}:latest .
+                """
+            }
+        }
+
+        /* ------------ LOGIN & PUSH ------------ */
+        stage('Push Images to Docker Hub') {
+            steps {
+                echo "📤 Pushing Docker images to Docker Hub..."
+
+                sh """
+                    echo ${DOCKER_PASS} | docker login -u ${DOCKER_USER} --password-stdin
+
+                    # Tag images
+                    docker tag ${CLIENT_IMAGE}:latest ${DOCKER_USER}/${CLIENT_IMAGE}:latest
+                    docker tag ${SERVER_IMAGE}:latest ${DOCKER_USER}/${SERVER_IMAGE}:latest
+
+                    # Push images
+                    docker push ${DOCKER_USER}/${CLIENT_IMAGE}:latest
+                    docker push ${DOCKER_USER}/${SERVER_IMAGE}:latest
+
+                    docker logout
+                """
+            }
+        }
+
+        /* ------------ DEPLOY ------------ */
+        stage('Deploy') {
+            steps {
+                echo "🚀 Deploying with docker compose..."
+                sh """
+                    cd myapp2
+                    docker compose down || true
+                    docker compose up -d --build
+                """
+            }
+        }
+    }
+
+    post {
+        always { echo "📦 Pipeline Finished." }
+        success { echo "🎉 Deployment Successful!" }
+        failure { echo "❌ Deployment Failed!" }
+    }
+}
